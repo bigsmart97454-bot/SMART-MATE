@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Student sign up | SMART-MATE{% endblock %}
+{% block content %}
+<section class="auth-wrap wide">
+  <form class="form-card" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <span class="eyebrow">STUDENT PORTAL</span>
+    <h1>Create your student account</h1>
+    <p class="muted">Complete your details to register.</p>
+    <div class="form-grid">
+      <label>Full name *<input name="full_name" required></label>
+      <label>Email address *<input type="email" name="email" required></label>
+      <label>Password *<input type="password" name="password" minlength="8" required></label>
+      <label>Student number *<input name="student_number" required placeholder="e.g. SM/2026/001"></label>
+      <label>Department *<input name="department" required></label>
+      <label>Course of study *<input name="course" required></label>
+      <label>Level *<input name="level" required placeholder="e.g. 200 Level"></label>
+      <label>Phone number<input name="phone" type="tel"></label>
+    </div>
+    <button class="btn primary full" type="submit">Create account</button>
+    <p class="form-foot">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+  </form>
+</section>
+{% endblock %}

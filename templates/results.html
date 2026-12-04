@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Academic results | SMART-MATE{% endblock %}
+{% block content %}
+<div class="page-heading"><div><span class="eyebrow">ACADEMICS</span><h1>Academic results</h1><p class="muted">Course scores recorded in SMART-MATE.</p></div>
+{% if session.get('role') == 'admin' %}<a class="btn primary" href="{{ url_for('add_result') }}">Add result</a>{% endif %}</div>
+<section class="content-card">
+{% if results %}
+<div class="table-wrap"><table><thead><tr><th>Student</th><th>Student number</th><th>Course</th><th>Course code</th><th>Score</th><th>Semester</th></tr></thead>
+<tbody>{% for r in results %}<tr><td>{{ r.full_name }}</td><td>{{ r.student_number }}</td><td>{{ r.course_title }}</td><td>{{ r.course_code }}</td><td>{{ r.score }}/100</td><td>{{ r.semester }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">No academic results have been recorded yet.</p>{% endif %}
+</section>
+{% endblock %}

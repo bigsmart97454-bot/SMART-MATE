@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Students | SMART-MATE{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">ADMINISTRATION</span><h1>Student records</h1><p class="muted">Search and review registered student accounts.</p></div>
+</div>
+<section class="content-card">
+  <form class="search-form" method="get"><input name="q" value="{{ search }}" placeholder="Search name, student number, department or course"><button class="btn primary">Search</button></form>
+  {% if students %}
+  <div class="table-wrap"><table><thead><tr><th>Student number</th><th>Student</th><th>Email</th><th>Department</th><th>Course</th><th>Level</th><th>Actions</th></tr></thead>
+  <tbody>{% for s in students %}<tr>
+    <td>{{ s.student_number }}</td><td>{{ s.full_name }}</td><td>{{ s.email }}</td><td>{{ s.department }}</td><td>{{ s.course }}</td><td>{{ s.level }}</td>
+    <td class="actions"><a href="{{ url_for('edit_student', student_id=s.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('delete_student', student_id=s.id) }}" onsubmit="return confirm('Delete this student and their results?');"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="link-danger">Delete</button></form></td>
+  </tr>{% endfor %}</tbody></table></div>
+  {% else %}<p class="empty">No matching student records found.</p>{% endif %}
+</section>
+{% endblock %}

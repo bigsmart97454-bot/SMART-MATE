@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}{{ code }} | SMART-MATE{% endblock %}
+{% block content %}
+<section class="error-box"><span class="eyebrow">SMART-MATE</span><h1>{{ code }}</h1><p>{{ message }}</p><a class="btn primary" href="{{ url_for('home') }}">Return home</a></section>
+{% endblock %}

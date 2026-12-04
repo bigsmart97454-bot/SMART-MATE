@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMART-MATE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>SMART-MATE</h1>
+    <p>Student Record Management System</p>
+</header>
+
+<main>
+    <h2>Welcome to SMART-MATE</h2>
+    <p>Manage student records efficiently and securely.</p>
+
+    <div class="login-options">
+        <div class="login-card">
+            <h3>Administrator</h3>
+            <p>Manage student records and academic results.</p>
+            <a href="/login?role=admin" class="login-button">
+                Administrator Login
+            </a>
+        </div>
+
+        <div class="login-card">
+            <h3>Student</h3>
+            <p>Access your profile and academic results.</p>
+            <a href="/login?role=student" class="login-button">
+                Student Login
+            </a>
+        </div>
+    </div>
+
+    <p>New student? <a href="/register">Create an account</a></p>
+</main>
+
+<footer>
+    <p>&copy; 2026 SMART-MATE. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

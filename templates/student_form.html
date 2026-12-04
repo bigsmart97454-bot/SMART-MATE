@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Edit student | SMART-MATE{% endblock %}
+{% block content %}
+<section class="auth-wrap wide"><form class="form-card" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <span class="eyebrow">STUDENT RECORD</span><h1>Edit student details</h1>
+  <div class="form-grid">
+    <label>Full name *<input name="full_name" value="{{ student.full_name }}" required></label>
+    <label>Email *<input type="email" name="email" value="{{ student.email }}" required></label>
+    <label>Student number *<input name="student_number" value="{{ student.student_number }}" required></label>
+    <label>Department *<input name="department" value="{{ student.department }}" required></label>
+    <label>Course *<input name="course" value="{{ student.course }}" required></label>
+    <label>Level *<input name="level" value="{{ student.level }}" required></label>
+    <label>Phone<input name="phone" value="{{ student.phone }}"></label>
+  </div>
+  <button class="btn primary full">Save changes</button>
+  <a class="form-foot back-link" href="{{ url_for('students') }}">Cancel</a>
+</form></section>
+{% endblock %}

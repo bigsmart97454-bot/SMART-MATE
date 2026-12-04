@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SMART-MATE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>SMART-MATE</h1>
+    <p>Account Login</p>
+</header>
+
+<main>
+    <h2>Login to Your Account</h2>
+
+    <form method="POST" class="login-form">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <label>Login as:</label>
+
+        <select name="role" required>
+            <option value="admin"
+                {% if selected_role =='admin' %}selected{% endif %}>
+                Administrator
+            </option>
+
+            <option value="student"
+                {% if selected_role =='student' %}selected{% endif %}>
+                Student
+            </option>
+        </select>
+
+        <label>Email Address</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit" class="login-button">
+            Login
+        </button>
+
+    </form>
+
+    <p><a href="/">Back to Home</a></p>
+</main>
+
+</body>
+</html>

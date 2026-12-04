@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | SMART-MATE{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><span class="eyebrow">OVERVIEW</span><h1>Welcome, {{ session.get('name') }}</h1>
+  <p class="muted">Here is your SMART-MATE workspace.</p></div>
+</div>
+
+{% if session.get('role') == 'admin' %}
+  <div class="stats-grid">
+    <article class="stat-card"><span>Total students</span><strong>{{ total_students }}</strong></article>
+    <article class="stat-card"><span>Results recorded</span><strong>{{ total_results }}</strong></article>
+    <article class="stat-card"><span>Account type</span><strong class="stat-word">Administrator</strong></article>
+  </div>
+  <section class="content-card">
+    <div class="section-title"><h2>Recently registered students</h2><a href="{{ url_for('students') }}">View all</a></div>
+    {% if recent %}
+    <div class="table-wrap"><table><thead><tr><th>Student number</th><th>Name</th><th>Department</th><th>Course</th></tr></thead>
+    <tbody>{% for s in recent %}<tr><td>{{ s.student_number }}</td><td>{{ s.full_name }}</td><td>{{ s.department }}</td><td>{{ s.course }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<p class="empty">No student accounts yet.</p>{% endif %}
+    <a class="btn primary" href="{{ url_for('students') }}">Manage students</a>
+    <a class="btn secondary" href="{{ url_for('add_result') }}">Add academic result</a>
+  </section>
+{% else %}
+  <div class="stats-grid">
+    <article class="stat-card"><span>Student number</span><strong class="stat-word">{{ student.student_number }}</strong></article>
+    <article class="stat-card"><span>Department</span><strong class="stat-word">{{ student.department }}</strong></article>
+    <article class="stat-card"><span>Level</span><strong class="stat-word">{{ student.level }}</strong></article>
+  </div>
+  <section class="content-card">
+    <h2>Your profile</h2>
+    <div class="profile-grid"><p><b>Name</b><br>{{ student.full_name }}</p><p><b>Email</b><br>{{ student.email }}</p><p><b>Course</b><br>{{ student.course }}</p><p><b>Phone</b><br>{{ student.phone or 'Not provided' }}</p></div>
+    <div class="section-title"><h2>Your latest results</h2><a href="{{ url_for('results') }}">View all results</a></div>
+    {% if results %}
+    <div class="table-wrap"><table><thead><tr><th>Course</th><th>Code</th><th>Score</th><th>Semester</th></tr></thead>
+    <tbody>{% for r in results %}<tr><td>{{ r.course_title }}</td><td>{{ r.course_code }}</td><td>{{ r.score }}</td><td>{{ r.semester }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<p class="empty">No results have been added yet.</p>{% endif %}
+  </section>
+{% endif %}
+{% endblock %}

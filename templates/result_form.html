@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Add result | SMART-MATE{% endblock %}
+{% block content %}
+<section class="auth-wrap"><form class="form-card" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <span class="eyebrow">ACADEMIC MANAGEMENT</span><h1>Add student result</h1>
+  <label>Student *
+    <select name="student_id" required><option value="">Choose a student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.student_number }} — {{ s.full_name }}</option>{% endfor %}</select>
+  </label>
+  <label>Course code *<input name="course_code" required placeholder="e.g. CSC201"></label>
+  <label>Course title *<input name="course_title" required></label>
+  <label>Score (0–100) *<input type="number" name="score" min="0" max="100" step="0.01" required></label>
+  <label>Semester *<input name="semester" required placeholder="e.g. 2025/2026 First Semester"></label>
+  <button class="btn primary full">Save result</button>
+</form></section>
+{% endblock %}
